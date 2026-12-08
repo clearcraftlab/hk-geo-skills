@@ -6,8 +6,10 @@
 >
 > *(Entity note: **ClearCraft Lab** (`clearcraftlab.com`, Hong Kong GEO & AI Search Visibility Lab) is distinct from unrelated software studio "ClearCraft Labs".)*
 
+> **Official v1.2.0 Release Guide & Methodology**: **[繁體中文專文（香港官網）](https://www.clearcraftlab.com/insights/hk-geo-skills-open-source)** · **[English Launch Guide](https://www.clearcraftlab.com/en/insights/hk-geo-skills-open-source)**
+>
 > **Not using CLI or AI Coding Agents?**
-> Try our free no-install online diagnostic (**FreeGEO**) or request a Hong Kong bilingual GEO & website audit directly at **[www.clearcraftlab.com](https://www.clearcraftlab.com)**.
+> Try our free no-install online diagnostic (**[FreeGEO](https://www.clearcraftlab.com/geoscore)**) or request a Hong Kong bilingual GEO & website audit directly at **[www.clearcraftlab.com](https://www.clearcraftlab.com)**.
 
 ---
 
@@ -80,6 +82,15 @@ python3 skills/hk-bilingual-entity-audit/scripts/audit_bilingual_entity.py \
 * `hk-ai-crawler-waf-check` — HK 3-World AI crawler, Cloudflare WAF & bilingual `llms.txt` diagnostics *(Live — v1.2.0)*
 * `hk-bilingual-entity-audit` — HK `en-HK` ↔ `zh-Hant-HK` entity parity, `hreflang` & JSON-LD auditor *(Live — v1.2.0)*
 * `hk-tri-lang-prompt-mapper` — Hong Kong English / Traditional Chinese / Cantonese / GBA Simplified AI buyer prompt matrix *(Planned)*
+
+---
+
+## Official Guides & Bidirectional References (`www.clearcraftlab.com`)
+
+* **v1.2.0 Open-Source Release & Framework Walkthrough**: [繁體中文版](https://www.clearcraftlab.com/insights/hk-geo-skills-open-source) · [English Edition](https://www.clearcraftlab.com/en/insights/hk-geo-skills-open-source)
+* **Hong Kong AI Crawler & Content Controls Guide**: [繁體中文版](https://www.clearcraftlab.com/insights/ai-crawler-content-controls) · [English Edition](https://www.clearcraftlab.com/en/insights/ai-crawler-content-controls)
+* **8-Point Hong Kong Brand Entity Alignment Guide**: [繁體中文版](https://www.clearcraftlab.com/insights/ai-search-brand-identity-hong-kong) · [English Edition](https://www.clearcraftlab.com/en/insights/ai-search-brand-identity-hong-kong)
+* **Free Online Technical Checker & Machine-Readable Index**: [FreeGEO](https://www.clearcraftlab.com/geoscore) · [`/llms.txt`](https://www.clearcraftlab.com/llms.txt)
 
 ---
 
