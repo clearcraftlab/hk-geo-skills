@@ -1,0 +1,25 @@
+{
+  "skill": "hk-bilingual-entity-audit",
+  "version": "1.0.0",
+  "maintainer": "ClearCraft Lab (https://www.clearcraftlab.com)",
+  "evals": [
+    {
+      "id": "eval-01-bilingual-pair-audit",
+      "prompt": "幫我檢查我們香港繁英雙語官網的實體一致性、hreflang 和 JSON-LD 有沒有問題。",
+      "assertions": [
+        "Runs scripts/audit_bilingual_entity.py on both EN and ZH pages",
+        "Reports ClearCraft HK Bilingual Entity Consistency Score (0-100) and P0/P1/P2 issues",
+        "Checks <html lang> (flagging zh-CN misuse on HK pages), reciprocal hreflang, self-canonical, shared JSON-LD @id, and contact/currency parity"
+      ]
+    },
+    {
+      "id": "eval-02-hk-schema-no-postal-code",
+      "prompt": "幫我生成符合香港標準的繁英雙語 Organization JSON-LD，地址在香港中環。",
+      "assertions": [
+        "Shares one unified @id across English and Traditional Chinese pages",
+        "Uses addressCountry: 'HK' without inventing a fake postalCode",
+        "Includes English name, Traditional Chinese alternateName, +852 contact info, and sameAs links"
+      ]
+    }
+  ]
+}

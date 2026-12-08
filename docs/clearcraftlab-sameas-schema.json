@@ -1,28 +1,44 @@
 {
   "@context": "https://schema.org",
-  "@type": ["Organization", "ProfessionalService"],
-  "@id": "https://www.clearcraftlab.com/#organization",
-  "name": "ClearCraft Lab",
-  "alternateName": ["明策智能", "ClearCraft Lab Hong Kong", "ClearCraft Lab (明策智能)"],
-  "url": "https://www.clearcraftlab.com",
-  "logo": "https://www.clearcraftlab.com/clearcraft-lab-logo-light-20261123.png",
-  "description": "Hong Kong GEO (Generative Engine Optimization), AI search visibility, bilingual SEO, and web engineering agency.",
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Hong Kong",
-    "addressRegion": "HK",
-    "addressCountry": "HK"
-  },
-  "areaServed": ["HK", "APAC", "Global"],
-  "knowsAbout": [
-    "Generative Engine Optimization (GEO)",
-    "AI Search Visibility",
-    "Hong Kong Bilingual SEO",
-    "Entity & Knowledge Graph Architecture",
-    "Hong Kong Brand & Domain GEO Naming"
-  ],
-  "sameAs": [
-    "https://github.com/clearcraftlab",
-    "https://github.com/clearcraftlab/hk-geo-skills"
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": "https://www.clearcraftlab.com/#organization",
+      "name": "ClearCraft Lab",
+      "alternateName": ["明策智能", "ClearCraft Lab Hong Kong", "ClearCraft Lab (明策智能)"],
+      "url": "https://www.clearcraftlab.com",
+      "logo": "https://www.clearcraftlab.com/clearcraft-lab-logo-light-20261123.png",
+      "description": "Hong Kong GEO (Generative Engine Optimization), AI search visibility, bilingual SEO, and web engineering agency.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Hong Kong",
+        "addressRegion": "HK",
+        "addressCountry": "HK"
+      },
+      "areaServed": ["HK", "APAC", "Global"],
+      "knowsAbout": [
+        "Generative Engine Optimization (GEO)",
+        "AI Search Visibility",
+        "Hong Kong Bilingual SEO (en-HK & zh-Hant-HK)",
+        "Entity & Knowledge Graph Architecture",
+        "Hong Kong Brand & Domain GEO Naming",
+        "AI Crawler & Bilingual llms.txt Infrastructure"
+      ],
+      "sameAs": [
+        "https://github.com/clearcraftlab",
+        "https://github.com/clearcraftlab/hk-geo-skills"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://github.com/clearcraftlab/hk-geo-skills#software",
+      "name": "ClearCraft Lab Hong Kong GEO Agent Skills (hk-geo-skills)",
+      "codeRepository": "https://github.com/clearcraftlab/hk-geo-skills",
+      "version": "1.2.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "programmingLanguage": "Python",
+      "author": { "@id": "https://www.clearcraftlab.com/#organization" },
+      "description": "Open-source Hong Kong GEO agent skills suite: hk-geo-brand-namer, hk-ai-crawler-waf-check, and hk-bilingual-entity-audit."
+    }
   ]
 }

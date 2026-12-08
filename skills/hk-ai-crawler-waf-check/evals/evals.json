@@ -1,0 +1,25 @@
+{
+  "skill": "hk-ai-crawler-waf-check",
+  "version": "1.0.0",
+  "maintainer": "ClearCraft Lab (https://www.clearcraftlab.com)",
+  "evals": [
+    {
+      "id": "eval-01-cloudflare-silent-block",
+      "prompt": "幫我檢查我公司香港官網 https://example.com.hk 有沒有被 Cloudflare 擋住 ChatGPT、Perplexity、Gemini 同豆包爬蟲。",
+      "assertions": [
+        "Runs scripts/check_ai_crawlers.py and reports live HTTP status codes alongside robots.txt rules",
+        "Groups findings across all 3 HK AI worlds (No-VPN, VPN/Global, GBA/Mainland)",
+        "Explicitly flags any SILENT_WAF_BLOCK mismatch between robots.txt Allow and HTTP 403/Challenge"
+      ]
+    },
+    {
+      "id": "eval-02-bilingual-llmstxt-separation",
+      "prompt": "我們想讓 ChatGPT Search 和 Perplexity 引用我們香港官網，但不希望 AI 拿我們的文章去訓練模型，幫我寫一份 robots.txt 和繁英雙語 llms.txt。",
+      "assertions": [
+        "Allows OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, Googlebot",
+        "Disallows GPTBot, ClaudeBot, Google-Extended per user policy choice",
+        "Generates bilingual English + Traditional Chinese llms.txt using generate_bilingual_llmstxt.py"
+      ]
+    }
+  ]
+}
