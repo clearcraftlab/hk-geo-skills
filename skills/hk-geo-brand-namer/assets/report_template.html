@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<title>{{BRAND_NAME}}｜{{REPORT_TITLE}}</title>
+<style>
+  @page {
+    size: A4 landscape;
+    margin: 8.5mm 12mm 8.5mm 12mm;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "PingFang HK", "PingFang TC", "Heiti TC", "Noto Sans CJK TC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    color: #0d1b2a;
+    background: #ffffff;
+    font-size: 9pt;
+    line-height: 1.4;
+  }
+  .page { width: 100%; }
+  .page-break { page-break-before: always; break-before: page; }
+  .brand-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+  .brand-logo { height: 27px; width: auto; display: block; }
+  .brand-text-fallback {
+    font-size: 12.5pt;
+    font-weight: 800;
+    color: #0d2235;
+    letter-spacing: 0.4px;
+  }
+  .brand-prepared {
+    text-align: right;
+    font-size: 8pt;
+    color: #64748b;
+    line-height: 1.35;
+  }
+  .brand-prepared strong {
+    color: {{ACCENT_COLOR}};
+    font-weight: 700;
+    font-size: 8.5pt;
+  }
+  .header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid #0d2235;
+    padding-bottom: 6px;
+    margin-bottom: 7px;
+  }
+  .header-title h1 {
+    margin: 0;
+    font-size: 14.3pt;
+    font-weight: 700;
+    color: #0d1b2a;
+    letter-spacing: 0.2px;
+  }
+  .header-title p {
+    margin: 2px 0 0 0;
+    font-size: 8.3pt;
+    color: #475569;
+  }
+  .header-meta {
+    text-align: right;
+    font-size: 8pt;
+    color: #475569;
+    line-height: 1.4;
+  }
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 5px 0 6px 0;
+  }
+  .section-heading h2 {
+    margin: 0;
+    font-size: 10.8pt;
+    font-weight: 700;
+    color: #0d2235;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-pill {
+    display: inline-block;
+    background: {{ACCENT_COLOR}};
+    color: #ffffff;
+    font-size: 7.6pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .section-sub { font-size: 7.9pt; color: #64748b; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: 1px solid #cbd5e1;
+  }
+  thead th {
+    background: #0d2235;
+    color: #f8fafc;
+    font-weight: 600;
+    font-size: 8.3pt;
+    text-align: left;
+    padding: 6px 7.5px;
+    border-right: 1px solid #243b53;
+    vertical-align: middle;
+  }
+  thead th:last-child { border-right: none; }
+  tbody tr {
+    border-bottom: 1px solid #cbd5e1;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody td {
+    padding: 4.8px 7.5px;
+    vertical-align: top;
+    border-right: 1px solid #e2e8f0;
+    font-size: 8.1pt;
+    line-height: 1.32;
+    word-wrap: break-word;
+  }
+  tbody td:last-child { border-right: none; }
+  .num-cell {
+    text-align: center;
+    font-weight: 700;
+    color: {{ACCENT_COLOR}};
+    font-size: 8.8pt;
+    vertical-align: middle;
+  }
+  .en-name {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    color: #0d1b2a;
+    font-size: 8.9pt;
+  }
+  .en-sub {
+    color: #475569;
+    font-weight: 500;
+    font-size: 7.9pt;
+    display: block;
+    margin-top: 1px;
+  }
+  .tc-name { font-weight: 700; color: #0d1b2a; font-size: 9pt; }
+  .tc-note { color: #475569; font-size: 7.8pt; display: block; margin-top: 1.5px; }
+  code {
+    font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 7.7pt;
+    background: #f1f5f9;
+    color: #0d1b2a;
+    padding: 1px 3.5px;
+    border-radius: 3px;
+    border: 1px solid #e2e8f0;
+  }
+  .ok-tag {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+    font-weight: 700;
+    font-size: 7.8pt;
+    padding: 1.5px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .zero-tag { font-weight: 700; color: {{ACCENT_COLOR}}; }
+  .strategy-title { font-weight: 700; color: {{ACCENT_COLOR}}; }
+  .notes-box {
+    margin-top: 9px;
+    padding: 8.5px 12px;
+    background: #f0fdfa;
+    border: 1px solid #ccfbf1;
+    border-left: 4px solid {{ACCENT_COLOR}};
+    border-radius: 4px;
+    font-size: 8pt;
+    color: #1e293b;
+    line-height: 1.45;
+  }
+  .notes-box strong { color: #0d1b2a; }
+  .notes-box ul { margin: 4px 0 0 0; padding-left: 17px; }
+  .notes-box li { margin-bottom: 2px; }
+  .footer-line {
+    margin-top: 6px;
+    padding-top: 4px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7.5pt;
+    color: #64748b;
+  }
+  .footer-line strong { color: #0d1b2a; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="brand-topbar">
+    {{LOGO_HTML}}
+    <div class="brand-prepared">
+      Prepared by <strong>{{BRAND_NAME}}</strong><br>
+      品牌命名、全球與香港網域及查冊篩查研究
+    </div>
+  </div>
+
+  <div class="header-bar">
+    <div class="header-title">
+      <h1>{{BRAND_NAME}}｜{{REPORT_TITLE}}</h1>
+      <p>{{REPORT_SUBTITLE}}</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>核驗日期：</strong>{{VERIFIED_DATE}}</div>
+      <div><strong>適用司法管轄區：</strong>{{JURISDICTION}}</div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2><span class="badge-pill">表一</span> {{TABLE1_TITLE}}</h2>
+    <span class="section-sub">{{TABLE1_SUBTITLE}}</span>
+  </div>
+
+  <table>
+    <colgroup>
+      <col style="width: 4.5%;">
+      <col style="width: 19.5%;">
+      <col style="width: 18%;">
+      <col style="width: 28%;">
+      <col style="width: 30%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th style="text-align:center;">編號</th>
+        <th>香港英文註冊全稱</th>
+        <th>香港繁體註冊全稱（核心字號）</th>
+        <th>全球及香港網域／應用商店／GitHub 狀態</th>
+        <th>命名策略與「AI 能見度（GEO &amp; SEO）」核心優勢</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{TABLE1_ROWS}}
+    </tbody>
+  </table>
+
+  <div class="footer-line">
+    <span><strong>{{BRAND_NAME}}</strong> · {{FOOTER_TEXT}}</span>
+    <span><strong>第 1 頁，共 2 頁</strong></span>
+  </div>
+</div>
+
+<div class="page page-break">
+  <div class="brand-topbar">
+    {{LOGO_HTML}}
+    <div class="brand-prepared">
+      Prepared by <strong>{{BRAND_NAME}}</strong><br>
+      香港《公司條例》（第 622 章）中英文名稱前置篩查
+    </div>
+  </div>
+
+  <div class="header-bar">
+    <div class="header-title">
+      <h1>{{BRAND_NAME}}｜{{PAGE2_TITLE}}</h1>
+      <p>{{PAGE2_SUBTITLE}}</p>
+    </div>
+    <div class="header-meta">
+      <div><strong>比對標準：</strong>香港《公司名稱註冊指引》</div>
+      <div><strong>證據等級：</strong>公開名錄前置篩查（以 ICRIS 即時查冊作準）</div>
+    </div>
+  </div>
+
+  <div class="section-heading">
+    <h2><span class="badge-pill">表二</span> {{TABLE2_TITLE}}</h2>
+    <span class="section-sub">{{TABLE2_SUBTITLE}}</span>
+  </div>
+
+  <table>
+    <colgroup>
+      <col style="width: 5%;">
+      <col style="width: 24%;">
+      <col style="width: 14%;">
+      <col style="width: 21%;">
+      <col style="width: 15%;">
+      <col style="width: 21%;">
+    </colgroup>
+    <thead>
+      <tr>
+        <th style="text-align:center;">編號</th>
+        <th>香港英文註冊全稱</th>
+        <th>英文詞根公開篩查</th>
+        <th>香港繁體註冊全稱</th>
+        <th>繁體字號公開篩查</th>
+        <th>香港《公司條例》前置評估</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{TABLE2_ROWS}}
+    </tbody>
+  </table>
+
+  <div class="notes-box">
+    <strong>{{BRAND_NAME}} · 香港公司註冊、商標核驗與域名鎖定實務備註：</strong>
+    <ul>
+      {{NOTES_ITEMS}}
+    </ul>
+  </div>
+
+  <div class="footer-line">
+    <span><strong>{{BRAND_NAME}}</strong> · {{FOOTER_TEXT}}</span>
+    <span><strong>第 2 頁，共 2 頁</strong></span>
+  </div>
+</div>
+
+</body>
+</html>

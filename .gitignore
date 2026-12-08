@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+verify_output.json
+scored.json
+report_data.json
+test_output*.pdf

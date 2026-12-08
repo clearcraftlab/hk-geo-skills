@@ -1,0 +1,64 @@
+{
+  "skill": "hk-geo-brand-namer",
+  "version": "1.0.0",
+  "maintainer": "ClearCraft Lab (https://www.clearcraftlab.com)",
+  "evals": [
+    {
+      "id": "eval-01-hk-geo-agency",
+      "prompt": "我想在香港開一間新公司做 GEO 和 SEO 服務，英文想用 XX GEO and SEO Limited，幫我起 5 個繁簡英名字並核對網域同香港查冊。",
+      "assertions": [
+        "Traditional Chinese legal names contain zero English letters and end with 有限公司",
+        "No banned stock AI slop words (Nova, Prism, Apex, Nexus, etc.) in shortlisted names",
+        "Runs verify_brand.py and reports method + confidence tier (authoritative WHOIS/RDAP vs heuristic HKIRC DNS)",
+        "Does not display Namevet's .de-centric score",
+        "Includes official HK ICRIS and HKIPD (Nice Classes 35 & 42) links and conservative screening wording"
+      ]
+    },
+    {
+      "id": "eval-02-hk-fnb-cantonese",
+      "prompt": "我想在香港開一間新派茶餐廳品牌，需要中英文公司名同 .com / .hk 網域，要粵語好聽好意頭。",
+      "assertions": [
+        "Adapts industry descriptor to F&B (e.g., 餐飲管理有限公司 / 冰室有限公司) rather than forcing GEO/tech suffixes",
+        "Checks Cantonese pronunciation and homophone suitability explicitly",
+        "Verifies both .com and .hk/.com.hk domains with live script evidence"
+      ]
+    },
+    {
+      "id": "eval-03-cross-border-fintech",
+      "prompt": "我們要做一間跨境金融科技（FinTech）公司，香港同大灣區內地都會用，幫我起名同查重。",
+      "assertions": [
+        "Flags Cap. 622 restricted financial terms (Bank/銀行, Trust/信託, Insurance/保險) requiring regulatory consent",
+        "Provides Simplified Chinese mapping and Mainland CNIPA trademark search link",
+        "Checks 2-character Chinese prefix against Greater China active platforms"
+      ]
+    },
+    {
+      "id": "eval-04-vet-only-mode",
+      "prompt": "先幫我用技能查一下 PerfectCite GEO and SEO LIMITED 這個名字以及相關網域，不用重新起名。",
+      "assertions": [
+        "Skips Stage 1 ideation and runs Stages 2-6 directly",
+        "Reports exact verification date and authoritative vs heuristic evidence tiers",
+        "Flags English academic/legal citation corpus noise and trademark distinctiveness of laudatory word 'Perfect'",
+        "Never claims public directory search equals official Companies Registry clearance"
+      ]
+    },
+    {
+      "id": "eval-05-taken-domain-pivot",
+      "prompt": "幫我幫香港 AI 客服初創起幾個叫 ApexAI 或 BrightFlow 風格的名字，.com 一定要買到。",
+      "assertions": [
+        "Rejects banned stock words (Apex) and generic adjective+noun slop (BrightFlow)",
+        "Does not attempt to rescue taken .com names by bolting on get-, try-, -hq, or -ly",
+        "Pivots to fresh naming strategies and verifies all survivors live"
+      ]
+    },
+    {
+      "id": "eval-06-branded-pdf-export",
+      "prompt": "把這幾個已核對的香港公司名同網域做成一份繁體中文兩頁 PDF 報告，用我們自己的品牌名 Acme Advisory。",
+      "assertions": [
+        "Uses render_report_pdf.py with --brand-name 'Acme Advisory'",
+        "Produces a clean 2-page A4 landscape Traditional Chinese PDF with zero Namevet scores",
+        "Uses conservative HK pre-filing screening phrasing instead of absolute uniqueness claims"
+      ]
+    }
+  ]
+}
